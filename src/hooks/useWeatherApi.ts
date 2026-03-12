@@ -22,8 +22,14 @@ async function fetchCities(
     cityName: string,
     count: number = 10,
 ): Promise<City[]> {
+    const params = new URLSearchParams({
+        name: cityName,
+        count: String(count),
+        language: "en",
+        format: "json",
+    });
     const res = await fetch(
-        `https://geocoding-api.open-meteo.com/v1/search?name=${cityName}&count=${count}&language=en&format=json`,
+        `https://geocoding-api.open-meteo.com/v1/search?${params}`,
     );
     const data: RawCityResponse = await res.json();
     if (!res.ok) {
@@ -45,8 +51,16 @@ async function fetchCities(
 }
 
 async function fetchWeather(city: City): Promise<Weather & { city: City }> {
+    const params = new URLSearchParams({
+        latitude: String(city.latitude),
+        longitude: String(city.longitude),
+        daily: "weather_code,temperature_2m_max,temperature_2m_min",
+        hourly: "temperature_2m,weather_code",
+        current: "temperature_2m,precipitation,weather_code,wind_speed_10m,relative_humidity_2m,apparent_temperature",
+        timezone: "auto",
+    });
     const res = await fetch(
-        `https://api.open-meteo.com/v1/forecast?latitude=${city.latitude}&longitude=${city.longitude}&daily=weather_code,temperature_2m_max,temperature_2m_min&hourly=temperature_2m,weather_code&current=temperature_2m,precipitation,weather_code,wind_speed_10m,relative_humidity_2m,apparent_temperature&timezone=auto`,
+        `https://api.open-meteo.com/v1/forecast?${params}`,
     );
 
     const data = await res.json();
