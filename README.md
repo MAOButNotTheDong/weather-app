@@ -37,7 +37,7 @@ Users should be able to:
 ### Links
 
 - Solution URL: [Github](https://github.com/MAOButNotTheDong/weather-app)
-- Live Site URL: [Add live site URL here](https://your-live-site-url.com)
+- Live Site URL: [Add live site URL here](https://celebrated-fairy-c4ec81.netlify.app/)
 
 ## My process
 
